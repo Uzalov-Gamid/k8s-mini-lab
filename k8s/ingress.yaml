@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: k8s-mini-lab
+  namespace: k8s-mini-lab
+spec:
+  rules:
+    - host: k8s-mini-lab.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: k8s-mini-lab
+                port:
+                  number: 80
+

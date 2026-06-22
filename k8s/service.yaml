@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: k8s-mini-lab
+  namespace: k8s-mini-lab
+spec:
+  type: ClusterIP
+  selector:
+    app: k8s-mini-lab
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+
